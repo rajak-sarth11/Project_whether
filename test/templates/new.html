@@ -1,0 +1,189 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Marksheet System</title>
+    <style>
+    .add-new-btn {
+        display: inline-block;
+        text-decoration: none; /* Underline hatane ke liye */
+        background-color: #f8f9fa; /* Light grey background */
+        color: #1a73e8; /* Blue text */
+        padding: 8px 15px;
+        border: 1.5px solid #1a73e8;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        transition: 0.3s;
+        text-align: center;
+        }
+
+.add-new-btn:hover {
+    background-color: #1a73e8;
+    color: white;
+    box-shadow: 0 4px 8px rgba(26, 115, 232, 0.2);
+}
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f0f2f5;
+        /* --- Yahan badlav kiya hai --- */
+        display: flex;
+        flex-direction: row; /* Content ko side-by-side karne ke liye */
+        flex-wrap: wrap;     /* Zarurat padne par niche aane ke liye */
+        justify-content: center;
+        align-items: flex-start;
+        gap: 30px;
+        padding: 40px 20px;
+    }
+
+    /* Form Left mein rahega */
+    .form-container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px; /* Form ki width fix ki */
+        margin-bottom: 0; /* Margin hata di kyunki ab side mein hai */
+        position: sticky;
+        top: 20px;
+    }
+
+    /* Table (All Data) Right mein rahega */
+    table[border="1"] {
+        flex: 1; /* Ye table ko bachi hui jagah lene dega */
+        min-width: 500px;
+        background: white;
+        border-collapse: collapse;
+        border: none !important;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    /* Marksheet niche aane ke liye */
+    .result-card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 600px;
+        margin-top: 20px;
+        /* Isse ye confirm hota hai ki marksheet table ke niche ya side mein space ke hisab se aaye */
+        order: 3; 
+    }
+
+    /* Baki aapka purana CSS wahi rahega */
+    h2 { color: #1a73e8; text-align: center; margin-top: 0; }
+    .input-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; color: #444; }
+    input[type='text'], input[type='number'] {
+        width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;
+    }
+    input[type='submit'] {
+        width: 100%; background-color: #1a73e8; color: white; padding: 12px;
+        border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 10px;
+    }
+    th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
+    th { background-color: #f8f9fa; color: #555; }
+    
+</style>
+</head>
+<body>
+{% comment %} +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ {% endcomment %}
+    
+
+<div class="form-container">
+        <a href="{% url 'sch' %}">Added New data</a>
+
+        <h2>Enter Student Details</h2>
+
+
+        <form action = "{% url 'search' %}" method = "POST">
+            
+            {% csrf_token %}
+            <div class = "input-group">
+
+                <input type='text' name="Search">
+                <input type='submit' name = 'action' value="Search data with roll_no">
+
+
+            </div>    
+
+        </form>    
+
+
+        <form action="{% url 'sch' %}" method="POST">
+            {% csrf_token %}
+            <div class = "input-group">
+                <label>Student Name</label>
+                <input type='text' name="stud_name" value= '{{edit_data.name}}'>
+            </div>
+            <div class="input-group">
+                <label>Roll Number</label>
+                <input type='text' name="stud_roll" value= '{{edit_data.roll_no}}'>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="input-group"><label>Hindi</label><input type='number' name="stud_hindi" value='{{edit_data.hindi}}'></div>
+                <div class="input-group"><label>English</label><input type='number' name="stud_english" value='{{edit_data.english}}' ></div>
+                <div class="input-group"><label>Math</label><input type='number' name="stud_math" value='{{edit_data.math}}' ></div>
+                <div class="input-group"><label>Science</label><input type='number' name="stud_science" value='{{edit_data.science}}'></div>
+            </div>
+            {% if edit_flag %}
+               
+            <input type='submit' name = 'action' value="Data_delete">
+            <input type='submit' name = 'action' value="Update_data">
+            {% else %}
+             <input type='submit' name='action'  value="Generate Marksheet">
+             <input type='submit' name='action'  value="Save Data">
+
+            {% endif%}
+
+        </form>
+    </div> 
+
+    {% if name %} 
+    <div class="result-card">
+        <h2>Student Report Card</h2>
+        <table>
+            <tr><th>Subject/Field</th><th>Marks/Details</th></tr>
+            <tr><td>Student Name</td><td>{{ data.name }}</td></tr>
+            <tr><td>Roll Number</td><td>{{ data.roll_no }}</td></tr>
+            <tr><td>Hindi</td><td>{{ data.hindi }}</td></tr>
+            <tr><td>English</td><td>{{ data.english }}</td></tr>
+            <tr><td>Math</td><td>{{ data.math }}</td></tr>
+            <tr><td>Science</td><td>{{ data.science }}</td></tr>
+            <tr class="total-row"><td>Total Marks</td><td>{{ data.total }}</td></tr>
+            <tr class="total-row"><td>Percentage</td><td>{{ data.percentage }}%</td></tr>
+            <tr>
+                <td><strong>Final Grade</strong></td>
+                <td><span class="grade-badge">{{ grade }}</span></td>
+            </tr>
+        </table>
+    </div>
+    {% endif %}
+    <table border="1" style="width:100%; text-align:center;">
+    <tr style="background-color: #f2f2f2;">
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Total</th>
+        <th>%</th>
+        <th>Action</th>
+    </tr>
+    {% for s in data%}
+    <tr>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.total }}</td>
+        <td>{{ s.percentage }}%</td>
+        <td>
+        
+         <a href="{% url 'get_single' s.id %}">Edit</a></td>
+
+    </tr>
+    {% endfor %}
+    </table>
+
+</body>
+</html>

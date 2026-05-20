@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    {% comment %} <head>
+    <meta charset="UTF-8">
+    <title>Student Data</title>
+    <style>
+        /* Basic Setup */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Card Container */
+        .data-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        /* Heading Style */
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* Message Style (Green Box) */
+        .msg {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Data Row */
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #666;
+        }
+
+        .value {
+            color: #007bff;
+            font-weight: 600;
+        }
+    </style>
+</head>{% endcomment %}
+<body> 
+    
+    <h1>{{message}}</h1>
+    <h1>{{student_name}}</h1>
+    <h1>{{student_marks}}</h1>
+
+    {% comment %} <div class="data-card">
+        <h1>Student Profile</h1>
+        
+        {% if message %}
+            <div class="msg">{{ message }}</div>
+        {% endif %} 
+
+        <div class="info-row">
+            <span class="label">Name:</span>
+            <span class="value">{{ student_name }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Marks:</span>
+            <span class="value">{{ student_marks }}%</span>
+        </div>
+    </div> {% endcomment %}
+
+</body>
+</html>

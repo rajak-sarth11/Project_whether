@@ -1,0 +1,49 @@
+<html>
+<head>
+    <title>Hi I am sarth</title>
+    <style>
+        h1{
+            color:blue;
+        }
+    </style>
+</head>
+<body>
+     <form {% url "sch" %} method="POST">
+        {% csrf_token %}
+
+        <label>Name </label>
+        <input type='text' name="stud_name" >
+
+        <label>Roll no </label> 
+        <input type='text' name="stud_roll" >
+
+        <label>Hindi </label>
+        <input type='text' name="stud_hindi" >
+
+        <label>English </label>
+        <input type='text' name="stud_english" >
+
+        <label>Math </label>
+        <input type='text' name="stud_math" >
+
+        <label>Science </label>
+        <input type='text' name="stud_science" >
+
+        <input type='submit'>
+
+    </form>
+    <div>
+        <label>{{name}}</label>
+        <label>{{roll_no}}</label>
+        <label>{{grade}}</label>
+        <label>{{hindi}}</label>
+        <label>{{english}}</label>
+        <label>{{math}}</label>
+        <label>{{science}}</label>
+        {% comment %} <label>{{grade}}</label> {% endcomment %}
+        <label>{{total}}</label>
+
+        
+    </div>    
+</body>    
+</html>

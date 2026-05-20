@@ -1,0 +1,41 @@
+<html>
+<head>
+    <title>Hi I am sarth</title>
+    <style>
+        h1{
+            color:blue;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="background:Green;">Welcome</h1>
+   {{ note }}
+    <form {% url "abcd" %} method="POST">
+        {% csrf_token %}
+        <label>Name</label>
+        <input type='text' id="stud_name" name="stud_name" >
+        <label>marks</label>
+        <input type='text' id="marks" name="stud_marks">
+        
+        <input type='submit'>
+
+    </form>
+    {%if data %}
+    {% for fal in data %}
+           <li>{{ fal.Name }} {{fal.Marks}}</li>
+        {% endfor %}  
+    {% endif %}
+<script>
+{% comment %} function get_data(e){
+    e.preventDefault()
+    let name = document.getElementById("stu_name").value
+    console.log("HHHII")
+    console.log(name)
+
+} {% endcomment %}
+</script>
+
+
+</body>
+
+</html>
